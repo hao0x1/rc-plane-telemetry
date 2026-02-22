@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../../../../arduino-projects"
+		},
+		{
+			"name": "mpu-test",
+			"path": "."
+		}
+	],
+	"settings": {}
+}
