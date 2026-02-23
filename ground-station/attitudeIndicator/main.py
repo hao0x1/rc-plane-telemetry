@@ -464,7 +464,7 @@ class GlassCockpitWindow(QMainWindow):
 
         att_outer.addLayout(att_layout, stretch=1)
 
-        self.tab_widget.addTab(attitude_tab, "Attitude")
+        self.tab_widget.addTab(attitude_tab, "Flight Dynamics")
 
     # ── Slots ────────────────────────────────────────────────────
 
