@@ -193,7 +193,7 @@ class PlaneGeometry:
     @staticmethod
     def build_elevator():
         """Solid 3D box elevator. Front face at z=0.72 = h-stab TE hinge."""
-        return _box(0.0, 0.046, 0.77, 0.37, 0.010, 0.050, [0.80,0.50,0.10])
+        return _box(0.0, 0.046, 0.77, 0.39, 0.010, 0.050, [0.80,0.50,0.10])
 
     @staticmethod
     def build_vertical_stabilizer():
