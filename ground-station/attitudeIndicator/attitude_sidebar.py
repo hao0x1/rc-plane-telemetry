@@ -200,7 +200,7 @@ class AttitudeSidebar(QWidget):
 
         if state.connected or is_keyboard:
             if is_keyboard:
-                self.conn_panel.set_value("status", f"STATUS KBD ({mode_lbl})",
+                self.conn_panel.set_value("status", f"KBD ({mode_lbl})",
                                            color="#66bbff")
                 self.conn_panel.set_value("device", "DEV  Keyboard")
                 self.conn_panel.set_value("profile", "PROF  n/a")
