@@ -32,7 +32,7 @@ from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QDialog, QTabWidget,
     QHBoxLayout, QVBoxLayout, QLabel, QFrame, QPushButton, QComboBox,
 )
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QPixmap, QPainter, QColor, QBrush, QPen
 from qasync import QEventLoop
 
