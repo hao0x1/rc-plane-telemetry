@@ -334,6 +334,7 @@ class FlightDataProcessor:
         self.heading = 0.0
         
         # Trim offsets
+        self.source = "BNO055"
         self.trim_roll, self.trim_pitch = load_trim()
         self._last_raw_roll = 0.0
         self._last_raw_pitch = 0.0
@@ -387,8 +388,6 @@ class FlightDataProcessor:
         
         self.heading = ui_heading
         
-        source = "BNO055"
-
         # ── Yaw rate ──
         yaw_rate = sd.gz_dps
 
@@ -435,7 +434,7 @@ class FlightDataProcessor:
             dt_ms=sd.dt_ms,
             loop_hz=loop_hz,
             valid=sd.valid,
-            source=source,
+            source=self.source,
         )
 
     def set_trim(self):

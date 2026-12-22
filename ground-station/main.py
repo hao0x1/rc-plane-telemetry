@@ -39,6 +39,7 @@ from qasync import QEventLoop
 from ui_primary_flight_display import PrimaryFlightDisplay
 from sidebar import AvionicsSidebar
 from ble_worker import BLEWorker
+from demo import start_demo
 from filters import FlightState
 from display_config import FieldThrottle, THROTTLE_CONFIG
 from ui_attitude_3d import AttitudeDisplayWidget
@@ -748,8 +749,11 @@ def main():
     window = GlassCockpitWindow()
     window.show()
 
-    # Auto-connect on launch
-    ble_task = asyncio.ensure_future(window.ble_worker.start())
+    if "--demo" in sys.argv:
+        start_demo(window.ble_worker)
+    else:
+        # Auto-connect on launch
+        ble_task = asyncio.ensure_future(window.ble_worker.start())
 
     # Handle Ctrl+C gracefully
     def handle_sigint():

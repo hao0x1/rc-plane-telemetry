@@ -530,6 +530,7 @@ class PlanePreviewWidget(QFrame):
         self._current_raw_roll = 0.0
         self._current_raw_pitch = 0.0
         self._current_raw_yaw = 0.0
+        self._face_forward = True  # first reading becomes straight ahead
         
     def resizeEvent(self, e):
         super().resizeEvent(e)
@@ -566,11 +567,16 @@ class PlanePreviewWidget(QFrame):
     def update_state(self, state: FlightState, status: str):
         is_connected = "Connected" in status and "Dis" not in status
         self.na_label.setVisible(not is_connected)
+        if not is_connected:
+            self._face_forward = True
         
         if is_connected:
             self._current_raw_roll = state.roll
             self._current_raw_pitch = state.pitch
             self._current_raw_yaw = state.heading
+            if self._face_forward and state.loop_hz > 0:
+                self._offset_yaw = state.heading
+                self._face_forward = False
             r = state.roll - self._offset_roll
             p = state.pitch - self._offset_pitch
             h = state.heading - self._offset_yaw
