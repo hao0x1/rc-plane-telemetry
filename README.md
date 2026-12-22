@@ -46,10 +46,17 @@ The plane is the RC Shark, a free design by [SharkAero](https://www.thingiverse.
 | Air pressure changes with the weather, so the same spot reads a different altitude each day | A button that makes the current height zero |
 | Bluetooth drops out | The program looks for the plane again by itself |
 
+This is what the straight-line fix does to the climb speed:
+
+![Climb speed from air pressure. The simple way jumps up and down, the line through 0.6 seconds follows the GPS](photos/climb-speed.png)
+
+*A take-off recorded by my drone, [ZENITH Z1](https://github.com/hao0x1/ZENITH-Z1), with its GPS to compare. The typical error went from 0.98 m/s to 0.28 m/s.*
+
 ## Files
 
 - [firmware](firmware): the ESP32 code, a PlatformIO project
 - [ground-station](ground-station): the laptop program
+- [data](data): the recording behind the climb speed graph, and the script that draws it
 - [photos](photos)
 
 The joystick part uses macOS directly, so the ground station runs on a Mac:
