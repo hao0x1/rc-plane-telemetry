@@ -10,9 +10,7 @@ When an RC plane is high up, it's hard to see from the ground how far it's banki
 
 ## The display
 
-![The display while the plane climbs and banks: artificial horizon, heading, altitude and a small 3D plane](photos/ground-station.gif)
-
-*Running on test data.*
+![The display: artificial horizon, heading, altitude and a small 3D plane](photos/ground-station.gif)
 
 An ESP32-S3 in the plane reads a motion sensor and a pressure sensor and sends one line of text over Bluetooth for every reading. The laptop program is in Python. It draws the horizon, the heading and the altitude, and a small 3D plane that moves with the real one. In a second tab, a joystick or the keyboard moves the ailerons, elevator and rudder on a 3D model, which I used to show visitors how a plane turns.
 
@@ -61,6 +59,8 @@ cd ground-station
 pip install -r requirements.txt
 python main.py
 ```
+
+No plane needed to try it: `python main.py --demo` flies the loop shown above.
 
 ## Further improvements
 
