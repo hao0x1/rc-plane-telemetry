@@ -4,7 +4,7 @@ A live cockpit display for our 3D-printed RC plane. Sensors in the plane send it
 
 <img src="photos/telemetry.jpg" alt="A motion sensor held at an angle, and the horizon on the laptop tilted by the same angle" width="760">
 
-*22 February 2026. The motion sensor is in my hand, and the horizon on the laptop tilts with it.*
+*Motion sensor and display, 22 February 2026*
 
 When an RC plane is high up, it's hard to see from the ground how far it's banking. A real pilot has instruments for that, and so does the X-Plane simulator I grew up with, so I built the same thing for our plane.
 
@@ -46,11 +46,9 @@ The plane is the RC Shark, a free design by [SharkAero](https://www.thingiverse.
 | Air pressure changes with the weather, so the same spot reads a different altitude each day | A button that makes the current height zero |
 | Bluetooth drops out | The program looks for the plane again by itself |
 
-This is what the straight-line fix does to the climb speed:
-
 ![Climb speed from air pressure. The simple way jumps up and down, the line through 0.6 seconds follows the GPS](photos/climb-speed.png)
 
-*A take-off recorded by my drone, [ZENITH Z1](https://github.com/hao0x1/ZENITH-Z1), with its GPS to compare. The typical error went from 0.98 m/s to 0.28 m/s.*
+*Climb speed in a take-off recorded by my drone, [ZENITH Z1](https://github.com/hao0x1/ZENITH-Z1). Typical error against GPS: 0.98 m/s before, 0.28 m/s after*
 
 ## Files
 
@@ -59,7 +57,7 @@ This is what the straight-line fix does to the climb speed:
 - [data](data): the recording behind the climb speed graph, and the script that draws it
 - [photos](photos)
 
-The joystick part uses macOS directly, so the ground station runs on a Mac:
+The ground station runs on a Mac:
 
 ```sh
 cd ground-station
@@ -67,12 +65,12 @@ pip install -r requirements.txt
 python main.py
 ```
 
-No plane needed to try it: `python main.py --demo` flies the loop shown above.
+`python main.py --demo` flies the loop shown above without a plane.
 
 ## Further improvements
 
 - Record each flight to a file, to compare with the video afterwards
-- Add an airspeed sensor. Its place on the screen is ready
+- Add an airspeed sensor
 - Call out bank angle and height by voice, so I can keep my eyes on the plane
 
 ## Credits
