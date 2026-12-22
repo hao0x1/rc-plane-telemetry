@@ -1,17 +1,4 @@
-# mac
-.DS_Store
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-.idea/
-
-# VSCode
-.vscode/
-
-# PlatformIO
 .pio/
-
-# Build
-build/
+.vscode/
+__pycache__/
+.DS_Store
