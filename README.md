@@ -54,7 +54,6 @@ The plane is the RC Shark, a free design by [SharkAero](https://www.thingiverse.
 
 - [firmware](firmware): the ESP32 code, a PlatformIO project
 - [ground-station](ground-station): the laptop program
-- [data](data): the recording behind the climb speed graph, and the script that draws it
 - [photos](photos)
 
 The ground station runs on a Mac:
