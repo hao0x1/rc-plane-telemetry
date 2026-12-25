@@ -23,7 +23,7 @@ I presented it at the ICIA Cambodia National Selection in March 2026. A judge pi
   <img src="photos/black-plane.jpg" alt="The black plane with its electronics bay open" width="330">
 </p>
 
-The plane is the RC Shark, a free design by [Shark.Aero](https://www.thingiverse.com/thing:2865167). Our team printed it, built it and flew it. The black one is the rebuild and carries the electronics.
+The plane is the RC Shark, a free design by [Shark.Aero](https://www.thingiverse.com/thing:2865167). Our team printed it, built it and flew it. The black one came after it and carries the electronics.
 
 [Watch the build on YouTube](https://www.youtube.com/watch?v=n-2ouwN9uVo)
 
@@ -32,7 +32,7 @@ The plane is the RC Shark, a free design by [Shark.Aero](https://www.thingiverse
 | Telemetry board | ESP32-S3 |
 | Motion sensor | BNO055 type |
 | Pressure sensor | MS5611 (GY-63 board) |
-| Motor | 3530, 1100 kV, with a 9x6 propeller |
+| Motor | 3530, 1100 KV, with a 9x6 propeller |
 | ESC | 30 A |
 | Battery | 3S 2200 mAh |
 | Servos | 4 x EMAX ES08MA II, 12 g |
@@ -57,7 +57,7 @@ The radio control has a receiver and wiring of its own. The receiver sends a sig
 
 | Problem | Fix |
 | --- | --- |
-| Flat on a table, the display showed 11° of roll, because the sensor sits at an angle inside the plane | A "Set level" button that saves the current angle as zero |
+| Flat on a table, the display showed 11° of roll, because the sensor sits at an angle inside the plane | A SET LEVEL button that saves the current angles as zero |
 | Altitude from air pressure is noisy, so the climb speed jumped around | Fit a straight line through the last 0.6 s of altitude and use its slope |
 | Air pressure changes with the weather, so the same spot reads a different altitude each day | A button that makes the current height zero |
 | Bluetooth drops out | The program looks for the plane again by itself |
