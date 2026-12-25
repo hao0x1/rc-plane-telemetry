@@ -1,6 +1,6 @@
-# RC plane telemetry
+# Glass Cockpit: RC plane telemetry
 
-A live cockpit display for our 3D-printed RC plane. Sensors in the plane send its roll, pitch, heading and altitude to a laptop over Bluetooth, about 40 times a second.
+Glass Cockpit is a live flight display for our 3D-printed RC plane. Sensors in the plane send its roll, pitch, heading and altitude to a laptop over Bluetooth, about 40 times a second.
 
 <img src="photos/telemetry.jpg" alt="A motion sensor held at an angle, and the horizon on the laptop tilted by the same angle" width="760">
 
@@ -23,19 +23,35 @@ I presented it at the ICIA Cambodia National Selection in March 2026. A judge pi
   <img src="photos/black-plane.jpg" alt="The black plane with its electronics bay open" width="330">
 </p>
 
-The plane is the RC Shark, a free design by [SharkAero](https://www.thingiverse.com/thing:2865167). Our team printed it, built it and flew it in February 2026. The black one is the rebuild, which carries the electronics.
+The plane is the RC Shark, a free design by [Shark.Aero](https://www.thingiverse.com/thing:2865167). Our team printed it, built it and flew it. The black one is the rebuild and carries the electronics.
 
 [Watch the build on YouTube](https://www.youtube.com/watch?v=n-2ouwN9uVo)
 
 | Part | Used |
 | --- | --- |
 | Telemetry board | ESP32-S3 |
-| Motion sensor | BNO055 |
+| Motion sensor | BNO055 type |
 | Pressure sensor | MS5611 (GY-63 board) |
 | Motor | 3530, 1100 kV, with a 9x6 propeller |
 | ESC | 30 A |
 | Battery | 3S 2200 mAh |
-| Servos | 4 x ES08MII |
+| Servos | 4 x EMAX ES08MA II, 12 g |
+| Receiver | FlySky FS-iA6B |
+| Regulator | Step-down, for the receiver and the servos |
+
+## Wiring
+
+![Motion sensor and pressure sensor on an ESP32-S3, drawn in Fritzing](photos/wiring-sensors.webp)
+
+*Sensor circuit of the black plane*
+
+The motion sensor is on pins 8 (SDA) and 9 (SCL) of the ESP32-S3, the pressure sensor on pins 4 (SDA) and 5 (SCL). Both run on 3.3 V from the board.
+
+![Battery, speed controller, motor, regulator, receiver and four servos, drawn in Fritzing](photos/wiring-flight.webp)
+
+*Flight circuit of the white plane*
+
+The radio control has a receiver and wiring of its own. The receiver sends a signal to each servo and to the speed controller, and the regulator powers the receiver and the servos.
 
 ## Problems and fixes
 
@@ -48,7 +64,7 @@ The plane is the RC Shark, a free design by [SharkAero](https://www.thingiverse.
 
 ![Climb speed from air pressure. The simple way jumps up and down, the line through 0.6 seconds follows the GPS](photos/climb-speed.png)
 
-*Climb speed in a take-off recorded by my drone, [ZENITH Z1](https://github.com/hao0x1/ZENITH-Z1). Typical error against GPS: 0.98 m/s before, 0.28 m/s after*
+*Climb speed in a take-off recorded by my drone, [ZENITH Z1](https://github.com/hao0x1/ZENITH-Z1). Error against GPS (RMS, over 16 s): 0.98 m/s before, 0.28 m/s after*
 
 ## Files
 
@@ -74,4 +90,4 @@ python main.py
 
 ## Credits
 
-I led this project in our school team, RoboWarriors, and did the electronics and the software. The airframe is [RC Shark 1/8 scale](https://www.thingiverse.com/thing:2865167) by SharkAero, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Libraries: Adafruit BNO055, NimBLE-Arduino, PyQt6, bleak, qasync and PyOpenGL.
+I led this project in our school team, RoboWarriors, and did the electronics and the software. The airframe is [RC Shark 1/8 scale](https://www.thingiverse.com/thing:2865167) by Shark.Aero, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Libraries: Adafruit BNO055, NimBLE-Arduino, PyQt6, bleak, qasync and PyOpenGL. Part graphics in the wiring drawings: [Fritzing](https://fritzing.org), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), with parts by SparkFun and vanepp.
