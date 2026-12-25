@@ -24,7 +24,7 @@ def demo_line(t: float) -> str:
     roll = 35 * math.sin(w * s)
     heading = 25 * (1 - math.cos(w * s))
     pitch = 10 * math.sin(w * s) * ease
-    turn_rate = math.radians(25 * w * math.sin(w * s))
+    turn_rate = -25 * w * math.sin(w * s)  # deg/s, the sensor counts a right turn as negative
     altitude_m = 15 * (1 - math.cos(w * s))
     pressure = 101325 * (1 - altitude_m / 44330) ** 5.255
 

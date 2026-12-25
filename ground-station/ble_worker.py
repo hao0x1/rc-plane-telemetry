@@ -1,5 +1,5 @@
 """
-ble_worker.py — BLE connection to ESP32 with 12-field CSV parsing.
+ble_worker.py — BLE connection to ESP32 with 17-field CSV parsing.
 
 Features:
 - Auto-connect on launch

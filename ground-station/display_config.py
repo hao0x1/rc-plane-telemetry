@@ -2,7 +2,7 @@
 display_config.py — Per-field UI update rates, deadbands, and throttling.
 
 Tune these values to control visual update frequency independently
-of the sensor data rate (~40-60 Hz).
+of the sensor data rate (about 40 Hz).
 
 The sensor pipeline always runs at full speed — this only controls
 how often the *displayed text* changes on screen.

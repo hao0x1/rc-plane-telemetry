@@ -235,7 +235,7 @@ void loop() {
   float roll    = e.y();
   float pitch   = e.z();
 
-  imu::Vector<3> gyro = bno.getVector(Adafruit_BNO055::VECTOR_GYROSCOPE);     // rad/s
+  imu::Vector<3> gyro = bno.getVector(Adafruit_BNO055::VECTOR_GYROSCOPE);     // deg/s
   imu::Vector<3> lin  = bno.getVector(Adafruit_BNO055::VECTOR_LINEARACCEL);  // m/s^2
 
   uint8_t sys, gcal, acal, mcal;

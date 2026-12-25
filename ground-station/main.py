@@ -161,7 +161,7 @@ class StatusBar(QFrame):
         layout.addStretch()
 
         # Sensor source
-        self.source_label = QLabel("SRC: MPU6050")
+        self.source_label = QLabel("SRC: BNO055")
         self.source_label.setStyleSheet(
             "QLabel { color: #448866; font-family: 'Menlo', monospace; "
             "font-size: 11px; background: transparent; border: none; }"

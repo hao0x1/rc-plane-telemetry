@@ -1,17 +1,16 @@
 """
-filters.py — Flight data processing: complementary filter, baro variometer,
-              G-force, heading integration, smoothing.
+filters.py — Flight data processing: level trim, baro variometer,
+              G-force, smoothing.
 
 Baro Variometer Pipeline:
   1. Startup calibration: average first N samples → alt0 (reference)
   2. Relative altitude: rel_alt = raw_alt - alt0
   3. EMA low-pass on altitude FIRST
-  4. V/S via time-window differentiation (ring buffer, ~250ms lookback)
+  4. V/S as the slope of a straight line through the last 0.6 s
   5. EMA low-pass on V/S
-  6. Deadband (±0.05 m/s → 0) + clamp (±20 m/s)
+  6. Deadband (±0.10 m/s → 0) + clamp (±20 m/s)
 
-Designed for easy BNO080 swap: when bno080_available is True, roll/pitch/heading
-come from quaternions instead of MPU fusion.
+Roll, pitch and heading come from the BNO055.
 """
 
 import math
@@ -145,7 +144,7 @@ class BaroVariometer:
     Proper baro variometer pipeline with regression-based V/S.
 
     1. Startup calibration → alt0
-    2. Light EMA altitude filter (α=0.15 — minimal lag)
+    2. Light EMA altitude filter (α=0.10)
     3. Least-squares regression V/S over sliding window
     4. EMA V/S filter
     5. Near-stationary decay (pulls V/S → 0 when nearly still)
@@ -324,7 +323,7 @@ class FlightDataProcessor:
     """
     Main flight data processing pipeline.
 
-    Uses complementary filter for attitude (MPU path).
+    Takes roll, pitch and heading from the BNO055 and applies the level trim.
     Uses BaroVariometer for proper altitude/V/S processing.
     """
 
@@ -389,7 +388,7 @@ class FlightDataProcessor:
         self.heading = ui_heading
         
         # ── Yaw rate ──
-        yaw_rate = sd.gz_dps
+        yaw_rate = -sd.gz_dps  # right turn positive, like the heading
 
         # ── G-force ──
         g_force = math.sqrt(sd.linx_mps2 ** 2 + sd.liny_mps2 ** 2 + sd.linz_mps2 ** 2) / 9.80665

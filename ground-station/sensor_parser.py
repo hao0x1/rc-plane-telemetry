@@ -1,17 +1,12 @@
 """
-sensor_parser.py — Parse 12-field CSV from ESP32 (MPU6050 + MS5611)
+sensor_parser.py — Parse 17-field CSV from ESP32 (BNO055 + MS5611)
 
-Data format: ax,ay,az,gx,gy,gz,D1,D2,pressurePa,temp_centiC,altitude_cm,dt_ms
+Data format: heading,roll,pitch,gx,gy,gz,linx,liny,linz,p_Pa,t_cC,alt_cm,
+             sys,gcal,acal,mcal,dt_ms
 """
 
-import math
 from dataclasses import dataclass, field
 from typing import Optional
-
-
-# MPU6050 scale factors (±2g, ±250°/s defaults)
-ACCEL_SCALE = 16384.0   # LSB/g
-GYRO_SCALE = 131.0      # LSB/(°/s)
 
 
 @dataclass
@@ -23,7 +18,7 @@ class SensorData:
     roll_deg: float = 0.0
     pitch_deg: float = 0.0
 
-    # Gyroscope rates (rad/s to processed dps)
+    # Gyroscope rates (deg/s)
     gx_dps: float = 0.0
     gy_dps: float = 0.0
     gz_dps: float = 0.0
@@ -89,9 +84,9 @@ def parse_line(text: str) -> Optional[SensorData]:
         heading_deg = float(parts[0])
         roll_deg = float(parts[1])
         pitch_deg = float(parts[2])
-        gx_rad = float(parts[3])
-        gy_rad = float(parts[4])
-        gz_rad = float(parts[5])
+        gx_dps = float(parts[3])  # the BNO055 library gives deg/s
+        gy_dps = float(parts[4])
+        gz_dps = float(parts[5])
         linx = float(parts[6])
         liny = float(parts[7])
         linz = float(parts[8])
@@ -110,11 +105,6 @@ def parse_line(text: str) -> Optional[SensorData]:
         dt_s = dt_ms / 1000.0
         if dt_s <= 0:
             dt_s = 0.01  # Fallback
-
-        # rad/s to deg/s
-        gx_dps = gx_rad * (180.0 / math.pi)
-        gy_dps = gy_rad * (180.0 / math.pi)
-        gz_dps = gz_rad * (180.0 / math.pi)
 
         # Approximate m/s^2 -> g
         ax_g = linx / 9.80665
