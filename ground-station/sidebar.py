@@ -149,7 +149,7 @@ class AvionicsSidebar(QWidget):
     FIELD_KEYS = [
         "alt_m", "alt_ft", "vs", "max",
         "p_pa", "p_hpa", "temp",
-        "roll", "pitch", "yaw_r", "gf", "raw_alt", "lin_acc", "calib",
+        "roll", "pitch", "yaw_r", "raw_alt", "lin_acc", "calib",
         "hz", "dt", "conn", "valid",
     ]
 
@@ -184,7 +184,6 @@ class AvionicsSidebar(QWidget):
             ("roll",    "ROLL"),
             ("pitch",   "PITCH"),
             ("yaw_r",   "YAW RT"),
-            ("gf",      "G-FORCE"),
             ("raw_alt", "RAW ALT"),
             ("lin_acc", "LIN ACC"),
             ("calib",   "CALIB"),
@@ -247,10 +246,6 @@ class AvionicsSidebar(QWidget):
             f"{s.pitch:+8.1f}°", s.pitch)
         self._throttled_set(self.imu_panel, "yaw_r",
             f"{s.yaw_rate:+7.1f}°/s", s.yaw_rate)
-
-        gf_color = VALUE_COLOR if 0.5 < s.g_force < 2.0 else WARN_COLOR
-        self._throttled_set(self.imu_panel, "gf",
-            f"{s.g_force:8.2f} g", s.g_force, color=gf_color)
 
         # RAW fields — update fast (labeled RAW)
         self._throttled_set(self.imu_panel, "raw_alt",

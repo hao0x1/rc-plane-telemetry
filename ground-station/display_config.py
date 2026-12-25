@@ -39,7 +39,6 @@ THROTTLE_CONFIG = {
     "roll":            (0.050, 0.1),    # 20 Hz, ±0.1°
     "pitch":           (0.050, 0.1),    # 20 Hz, ±0.1°
     "yaw_r":           (0.050, 0.5),    # 20 Hz, ±0.5 °/s
-    "gf":              (0.100, 0.01),   # 10 Hz, ±0.01 g
 
     # RAW fields: allowed to update fast (every frame)
     "raw_alt":         (0.100, 0.1),     # 10 Hz, ±0.1 m (RAW absolute alt)

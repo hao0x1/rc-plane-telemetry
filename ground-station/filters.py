@@ -1,6 +1,5 @@
 """
-filters.py — Flight data processing: level trim, baro variometer,
-              G-force, smoothing.
+filters.py — Flight data processing: level trim, baro variometer, smoothing.
 
 Baro Variometer Pipeline:
   1. Startup calibration: average first N samples → alt0 (reference)
@@ -89,9 +88,6 @@ class FlightState:
     pressure_pa: float = 0.0
     pressure_hpa: float = 0.0
     temperature_c: float = 0.0
-
-    # G-force
-    g_force: float = 1.0
 
     # Raw sensor (for sidebar)
     ax_raw: int = 0
@@ -390,9 +386,6 @@ class FlightDataProcessor:
         # ── Yaw rate ──
         yaw_rate = -sd.gz_dps  # right turn positive, like the heading
 
-        # ── G-force ──
-        g_force = math.sqrt(sd.linx_mps2 ** 2 + sd.liny_mps2 ** 2 + sd.linz_mps2 ** 2) / 9.80665
-
         # ── Baro variometer ──
         alt_filtered, vs, calibrated = self.vario.update(sd.altitude_m)
 
@@ -413,7 +406,6 @@ class FlightDataProcessor:
             pressure_pa=sd.pressure_pa,
             pressure_hpa=sd.pressure_hpa,
             temperature_c=sd.temperature_c,
-            g_force=g_force,
             ax_raw=sd.ax_raw,
             ay_raw=sd.ay_raw,
             az_raw=sd.az_raw,
